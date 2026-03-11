@@ -7,3 +7,5 @@ export interface ExpenseRepository {
     findAll(): Promise<Expense[]>
     update(expense: Expense): Promise<void>
 }
+
+export const EXPENSE_REPOSITORY = Symbol('ExpenseRepository');

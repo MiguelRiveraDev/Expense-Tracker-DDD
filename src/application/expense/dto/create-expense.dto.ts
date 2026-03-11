@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsNotEmpty, IsPositive, IsString, IsDate } from "class-validator";
+import { IsNotEmpty, IsPositive, IsString, Matches } from "class-validator";
 
 export class CreateExpenseDto {
     @ApiProperty({ example: 'gym', description: 'The title of the expense' })
@@ -12,7 +12,7 @@ export class CreateExpenseDto {
     amount: number;
     
     @ApiProperty({ example: '2023-01-01', description: 'The date of the expense' })
-    @IsDate()
+    @Matches(/^\d{4}-\d{2}-\d{2}$/)
     date: Date;
 
     @ApiProperty({ example: 'health', description: 'The category of the expense' })

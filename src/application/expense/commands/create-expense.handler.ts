@@ -1,10 +1,12 @@
 import { ExpenseRepository } from "src/domain/expense/expense.repository"
 import { CreateExpenseCommand } from "./create-expense.command"
 import { Expense } from "src/domain/expense/expense"
-
+import { EXPENSE_REPOSITORY } from 'src/domain/expense/expense.repository';
+import { Inject } from '@nestjs/common';
 
 export class CreateExpenseHandler {
     constructor(
+        @Inject(EXPENSE_REPOSITORY)
         private readonly expenseRepository: ExpenseRepository
     ) {}
 
