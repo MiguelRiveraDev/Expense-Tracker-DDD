@@ -1,10 +1,10 @@
-import { v4 as uuidv4 } from 'uuid'
+import { randomUUID } from "crypto";
 
 export class ExpenseId {
     private constructor(public readonly _value: string) {}
 
     static create(): ExpenseId {
-        return new ExpenseId(uuidv4())
+        return new ExpenseId(randomUUID())
     }
 
     equals(other: ExpenseId): boolean {
