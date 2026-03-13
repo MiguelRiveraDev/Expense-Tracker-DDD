@@ -9,6 +9,9 @@ async function bootstrap() {
   const configService = app.get(ConfigService);
 
   app.useGlobalPipes(new ValidationPipe());
+  app.enableCors({
+    origin: "http://localhost:4000",
+  });
 
   const config = new DocumentBuilder()
     .setTitle('Expense Tracker API')

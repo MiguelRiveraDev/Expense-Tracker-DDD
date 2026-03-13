@@ -7,6 +7,10 @@ export class ExpenseId {
         return new ExpenseId(randomUUID())
     }
 
+    static from(value: string): ExpenseId {
+        return new ExpenseId(value);
+    }
+
     equals(other: ExpenseId): boolean {
         return this._value === other._value
     }
